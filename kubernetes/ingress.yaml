@@ -1,0 +1,38 @@
+# ==============================================
+# Ingress Configuration for MuchToDo
+# ==============================================
+# Requires NGINX Ingress Controller to be installed
+# For Kind: https://kind.sigs.k8s.io/docs/user/ingress/
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: muchtodo-ingress
+  namespace: muchtodo
+  labels:
+    app: muchtodo
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: muchtodo.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: backend
+                port:
+                  number: 8080
+    # Also allow access without host header for local testing
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: backend
+                port:
+                  number: 8080

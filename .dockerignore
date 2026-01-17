@@ -1,0 +1,76 @@
+# ==============================================
+# Docker Ignore File for MuchToDo
+# ==============================================
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE and Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+
+# Test files and coverage
+*.test
+*.out
+coverage.*
+*.coverprofile
+profile.cov
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Environment files (sensitive data)
+# Only exclude root .env, allow Server/MuchToDo/.env for container config
+/.env
+.env.local
+.env.*.local
+
+# Documentation (not needed in container)
+docs/
+*.md
+!README.md
+
+# Docker files (prevent recursive builds)
+docker-compose*.yaml
+docker-compose*.yml
+Dockerfile*
+
+# Kubernetes manifests
+kubernetes/
+
+# Scripts (not needed in container)
+scripts/
+
+# Test containers and mock files
+*_test.go
+**/*_test.go
+testdata/
+
+# MongoDB keyfile (sensitive)
+mongodb.key
+mongo-keyfile
+
+# Evidence folder
+evidence/
+
+# Temporary files
+tmp/
+temp/
+
+# OS generated files
+.DS_Store
+Thumbs.db

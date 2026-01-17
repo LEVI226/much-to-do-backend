@@ -1,0 +1,122 @@
+﻿name: much-to-do-feature-backend-only
+services:
+  backend:
+    build:
+      context: C:\Users\ulric\Documents\much-to-do-feature-backend-only
+      dockerfile: Dockerfile
+    container_name: muchtodo-backend
+    depends_on:
+      mongodb:
+        condition: service_healthy
+        required: true
+      redis:
+        condition: service_healthy
+        required: true
+    environment:
+      DB_NAME: much_todo_db
+      ENABLE_CACHE: "true"
+      JWT_EXPIRATION_HOURS: "72"
+      JWT_SECRET_KEY: your-super-secret-key-change-in-production
+      LOG_FORMAT: json
+      LOG_LEVEL: DEBUG
+      MONGO_URI: mongodb://root:rootpassword@mongodb:27017/much_todo_db?authSource=admin
+      PORT: "8080"
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - --no-verbose
+        - --tries=1
+        - --spider
+        - http://localhost:8080/health
+      timeout: 5s
+      interval: 30s
+      retries: 3
+      start_period: 10s
+    image: muchtodo-backend:latest
+    networks:
+      muchtodo-network: null
+    ports:
+      - mode: ingress
+        target: 8080
+        published: "8080"
+        protocol: tcp
+    restart: unless-stopped
+  mongodb:
+    container_name: muchtodo-mongodb
+    environment:
+      MONGO_INITDB_DATABASE: much_todo_db
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+      MONGO_INITDB_ROOT_USERNAME: root
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --eval
+        - db.adminCommand('ping')
+      timeout: 5s
+      interval: 10s
+      retries: 5
+      start_period: 30s
+    image: mongo:8.0
+    networks:
+      muchtodo-network: null
+    ports:
+      - mode: ingress
+        target: 27017
+        published: "27017"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: mongo_data
+        target: /data/db
+        volume: {}
+      - type: volume
+        source: mongo_config
+        target: /data/configdb
+        volume: {}
+  redis:
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+    container_name: muchtodo-redis
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      timeout: 5s
+      interval: 10s
+      retries: 5
+    image: redis:7.2-alpine
+    networks:
+      muchtodo-network: null
+    ports:
+      - mode: ingress
+        target: 6379
+        published: "6379"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: redis_data
+        target: /data
+        volume: {}
+networks:
+  muchtodo-network:
+    name: much-to-do-feature-backend-only_muchtodo-network
+    driver: bridge
+volumes:
+  mongo_config:
+    name: much-to-do-feature-backend-only_mongo_config
+    driver: local
+  mongo_data:
+    name: much-to-do-feature-backend-only_mongo_data
+    driver: local
+  redis_data:
+    name: much-to-do-feature-backend-only_redis_data
+    driver: local

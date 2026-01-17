@@ -1,0 +1,18 @@
+# ==============================================
+# MongoDB Persistent Volume Claim
+# ==============================================
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongodb-pvc
+  namespace: muchtodo
+  labels:
+    app: mongodb
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  # Using default storage class (hostpath for Kind)
+  # storageClassName: standard

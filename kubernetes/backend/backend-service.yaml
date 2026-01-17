@@ -1,0 +1,20 @@
+# ==============================================
+# Backend Application Service
+# ==============================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: muchtodo
+  labels:
+    app: backend
+spec:
+  type: NodePort
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080
+      protocol: TCP
+      name: http
+  selector:
+    app: backend

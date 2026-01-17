@@ -1,0 +1,12 @@
+# ==============================================
+# MongoDB ConfigMap
+# ==============================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongodb-configmap
+  namespace: muchtodo
+  labels:
+    app: mongodb
+data:
+  MONGO_INITDB_DATABASE: "much_todo_db"

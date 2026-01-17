@@ -1,0 +1,173 @@
+﻿docker : #0 building 
+with "desktop-linux" 
+instance using 
+docker driver
+Au caractère Ligne:1 
+: 1
++ docker build -t muc
+htodo-backend:latest 
+--progress=plain . 
+2>&1 | Out ...
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (#0 buil   
+ ding wit...g doc    
+ker driver:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+
+#1 [internal] load 
+build definition 
+from Dockerfile
+#1 transferring 
+dockerfile: 1.82kB 
+done
+#1 DONE 0.0s
+
+#2 [internal] load 
+metadata for docker.i
+o/library/alpine:3.19
+#2 ...
+
+#3 [internal] load 
+metadata for docker.i
+o/library/golang:1.23
+-alpine
+#3 DONE 1.0s
+
+#2 [internal] load 
+metadata for docker.i
+o/library/alpine:3.19
+#2 DONE 1.0s
+
+#4 [internal] load 
+.dockerignore
+#4 transferring 
+context: 1.05kB done
+#4 DONE 0.0s
+
+#5 [stage-1 1/6] 
+FROM docker.io/librar
+y/alpine:3.19@sha256:
+6baf43584bcb78f2e5847
+d1de515f23499913ac9f1
+2bdf834811a3145eb11ca
+1
+#5 resolve docker.io/
+library/alpine:3.19@s
+ha256:6baf43584bcb78f
+2e5847d1de515f2349991
+3ac9f12bdf834811a3145
+eb11ca1 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 2/6] RUN 
+apk --no-cache add 
+ca-certificates 
+tzdata     && 
+addgroup -g 1001 -S 
+appgroup     && 
+adduser -u 1001 -S 
+appuser -G appgroup
+#6 CACHED
+
+#7 [stage-1 3/6] 
+WORKDIR /app
+#7 CACHED
+
+#8 [builder 1/7] 
+FROM docker.io/librar
+y/golang:1.23-alpine@
+sha256:383395b794dffa
+5b53012a212365d40c8e3
+7109a626ca30d6151c834
+8d380b5f
+#8 resolve docker.io/
+library/golang:1.23-a
+lpine@sha256:383395b7
+94dffa5b53012a212365d
+40c8e37109a626ca30d61
+51c8348d380b5f 0.0s 
+done
+#8 DONE 0.0s
+
+#9 [internal] load 
+build context
+#9 transferring 
+context: 2.01kB done
+#9 DONE 0.0s
+
+#10 [builder 2/7] 
+RUN apk add 
+--no-cache git 
+ca-certificates 
+tzdata
+#10 CACHED
+
+#11 [builder 3/7] 
+WORKDIR /app
+#11 CACHED
+
+#12 [builder 4/7] 
+COPY Server/MuchToDo/
+go.mod Server/MuchToD
+o/go.sum ./
+#12 CACHED
+
+#13 [builder 5/7] 
+RUN go mod download
+#13 0.229 go: go.mod 
+requires go >= 
+1.25.1 (running go 
+1.23.12; 
+GOTOOLCHAIN=local)
+#13 ERROR: process 
+"/bin/sh -c go mod 
+download" did not 
+complete 
+successfully: exit 
+code: 1
+------
+ > [builder 5/7] RUN 
+go mod download:
+0.229 go: go.mod 
+requires go >= 
+1.25.1 (running go 
+1.23.12; 
+GOTOOLCHAIN=local)
+------
+Dockerfile:18
+--------------------
+  16 |     
+  17 |     # 
+Download dependencies
+  18 | >>> RUN go 
+mod download
+  19 |     
+  20 |     # Copy 
+the rest of the 
+source code
+--------------------
+ERROR: failed to 
+build: failed to 
+solve: process 
+"/bin/sh -c go mod 
+download" did not 
+complete 
+successfully: exit 
+code: 1
+
+View build details: d
+ocker-desktop://dashb
+oard/build/desktop-li
+nux/desktop-linux/zzs
+qzh1g6fbwvt71ihwc1t66
+3

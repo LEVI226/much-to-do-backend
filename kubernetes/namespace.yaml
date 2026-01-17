@@ -1,0 +1,10 @@
+# ==============================================
+# Kubernetes Namespace for MuchToDo Application
+# ==============================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: muchtodo
+  labels:
+    app: muchtodo
+    environment: development
